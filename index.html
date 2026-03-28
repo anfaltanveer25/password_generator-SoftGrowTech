@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Password Generator</title>
+<link rel="stylesheet" href="./index.css">
+</head>
+
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>Password Generator</h1>
+    </div>
+
+    <div class="card">
+        <div class="password-box">
+            <input type="text" id="password" readonly>
+            <button onclick="generatePassword()">Generate</button>
+        </div>
+
+        <div class="row">
+            <label>Password Length</label>
+            <input type="number" id="length" min="6" max="10" value="8">
+        </div>
+
+        <div class="row">
+            <label><input type="checkbox" id="number"> Numbers</label>
+        </div>
+
+        <div class="row">
+            <label><input type="checkbox" id="upper"> Uppercase</label>
+        </div>
+
+        <div class="row">
+            <label><input type="checkbox" id="lower"> Lowercase</label>
+        </div>
+
+        <div class="row">
+            <label><input type="checkbox" id="symbol"> Symbols</label>
+        </div>
+
+        <button class="copy-btn" onclick="copyPassword()">Copy Password</button>
+    </div>
+</div>
+<script>
+function generatePassword() {
+    let length = document.getElementById("length").value;
+    let numbers = document.getElementById("number").checked;
+    let upper = document.getElementById("upper").checked;
+    let lower = document.getElementById("lower").checked;
+    let symbols = document.getElementById("symbol").checked;
+
+    let chars = "";
+
+    if (numbers) chars += "0123456789";
+    if (upper) chars += "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if (lower) chars += "abcdefghijklmnopqrstuvwxyz";
+    if (symbols) chars += "!@#$%&";
+
+    if (chars === "") {
+        alert("Select at least one option!");
+        return;
+    }
+
+    let password = "";
+    for (let i = 0; i < length; i++) {
+        password += chars[Math.floor(Math.random() * chars.length)];
+    }
+
+    document.getElementById("password").value = password;
+}
+
+function copyPassword() {
+    let pass = document.getElementById("password");
+    pass.select();
+    document.execCommand("copy");
+    alert("Password Copied!");
+}
+</script> 
+
+</body>
+</html>
